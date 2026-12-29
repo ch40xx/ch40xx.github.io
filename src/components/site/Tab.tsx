@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Piece, StringName } from "./data";
-import s from "./prototype.module.css";
+import s from "./site.module.css";
 
 type Note = { id: string; string: StringName; month: string; pieces: Piece[] };
 type Bar = { years: number[]; weight: number };

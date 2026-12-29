@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Familjen_Grotesk, Literata } from "next/font/google";
 import "./globals.css";
 import "katex/dist/katex.min.css";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const heading = Familjen_Grotesk({ variable: "--heading", subsets: ["latin"] });
+const reading = Literata({
+  variable: "--reading",
   subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -20,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${montserrat.variable}`}>
+    <html lang="en" className={`${heading.variable} ${reading.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );

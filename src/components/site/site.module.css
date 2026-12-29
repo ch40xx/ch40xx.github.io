@@ -7,6 +7,8 @@
   --wire: #5d7168;
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --measure: 72rem;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   background: var(--surf);
   color: var(--ink);
@@ -380,29 +382,30 @@
   border-top-right-radius: clamp(4rem, 14vw, 11rem);
   padding: clamp(3rem, 7vw, 5.5rem) max(var(--gutter), calc((100% - var(--measure)) / 2)) 2.5rem;
 }
-.guard h2 {
+.guard section > h2 {
   font-size: clamp(1.75rem, 3.5vw, 2.5rem);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
-.projects li {
+.projectList li {
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 0.25rem 2rem;
   margin-top: 2.25rem;
 }
-.projects h3 {
+.projectList h2,
+.projectList h3 {
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.35;
 }
-.projects p {
+.projectList p {
   max-width: 62ch;
   font-family: var(--reading), Georgia, serif;
   line-height: 1.6;
 }
-.projects .result {
+.projectList .result {
   margin-top: 0.5rem;
   color: var(--soft);
 }
@@ -432,7 +435,7 @@
   margin-top: clamp(3.5rem, 8vw, 6rem);
 }
 @media (max-width: 52rem) {
-  .projects li,
+  .projectList li,
   .writing li {
     grid-template-columns: 1fr;
   }
@@ -444,5 +447,123 @@
 @media (prefers-reduced-motion: reduce) {
   .string[data-ringing] {
     animation: none;
+  }
+}
+
+/* Inner pages */
+.inner {
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+.postList li {
+  margin-top: 1.25rem;
+}
+.postList a {
+  display: block;
+  width: fit-content;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+.year2 {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0 2rem;
+}
+.year2 + .year2 {
+  margin-top: 3rem;
+}
+.year2 li:first-child {
+  margin-top: 0.25rem;
+}
+.back {
+  margin-top: 3rem;
+}
+@media (max-width: 52rem) {
+  .year2 {
+    grid-template-columns: 1fr;
+  }
+  .year2 li:first-child {
+    margin-top: 1rem;
+  }
+}
+
+/* Post text */
+.article {
+  max-width: 42rem;
+  font-family: var(--reading), Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+.article > * + * {
+  margin-top: 1.25em;
+}
+.article :is(h1, h2, h3, h4) {
+  margin-top: 1.8em;
+  font-family: var(--heading), system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.article h1 { font-size: 1.875rem; }
+.article h2 { font-size: 1.625rem; }
+.article h3 { font-size: 1.375rem; }
+.article h4 { font-size: 1.1875rem; }
+.article :is(h1, h2, h3, h4) + * {
+  margin-top: 0.6em;
+}
+.article ul { list-style: disc; padding-left: 1.4em; }
+.article ol { list-style: decimal; padding-left: 1.4em; }
+.article li + li { margin-top: 0.35em; }
+.article blockquote {
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--shell);
+  font-style: italic;
+  color: var(--soft);
+}
+.article code {
+  padding: 0.1em 0.3em;
+  background: color-mix(in srgb, var(--surf) 45%, transparent);
+  font-family: ui-monospace, monospace;
+  font-size: 0.875em;
+}
+.article pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  background: color-mix(in srgb, var(--surf) 45%, transparent);
+  line-height: 1.5;
+}
+.article pre code { padding: 0; background: none; }
+.article table { display: block; overflow-x: auto; border-collapse: collapse; }
+.article :is(th, td) { padding: 0.4rem 0.8rem; border-bottom: 1px solid var(--wire); text-align: left; }
+.article img { max-width: 100%; height: auto; }
+.article :global(.katex-display) { overflow-x: auto; overflow-y: hidden; padding-block: 0.25rem; }
+
+.guard > .projectList:first-child > li:first-child {
+  margin-top: 0;
+}
+
+/* Short pages: the pickguard still reaches the bottom of the window. */
+.page > main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.page > header,
+.page > main > :not(.guard) {
+  width: 100%;
+}
+.guard {
+  flex: 1;
+}
+/* Colour past the ends of the page when it is over-scrolled. */
+:global(html):has(.page),
+:global(body):has(.page) {
+  background: #bfdccb;
+}
+@media (prefers-color-scheme: dark) {
+  :global(html):has(.page),
+  :global(body):has(.page) {
+    background: #0f2a26;
+    color-scheme: dark;
   }
 }

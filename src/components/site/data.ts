@@ -109,3 +109,11 @@ export function getPieces(): Piece[] {
     })),
   ];
 }
+
+export const longDate = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString("en", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
