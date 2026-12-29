@@ -57,7 +57,7 @@ export default function HomePage() {
               </Link>
 
               <Link
-                href="/projects"
+                href="https://github.com/ch40xx?tab=repositories"
                 className="flex flex-col items-center space-y-1 p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors"
               >
                 <svg

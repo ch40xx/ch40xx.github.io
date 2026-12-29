@@ -24,7 +24,7 @@ This is a minimal, fast, and secure personal blog built from scratch using **Nex
 
 - **Framework:** Next.js (App Router)
 - **Styling:** Tailwind CSS + Typography plugin
-- **Markdown:** next-mdx-remote + gray-matter
+- **Markdown:** @mdx-js/mdx + gray-matter
 - **Icons:** [Lucide](https://lucide.dev/) (planned)
 - **Animation:** Tailwind-compatible animate.css plugin
 - **Hosting:** Vercel / any static host (not committed)

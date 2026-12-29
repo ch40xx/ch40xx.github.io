@@ -19,7 +19,7 @@ const pages = [
   },
   {
     title: "Projects",
-    url: "/",
+    url: "https://github.com/ch40xx?tab=repositories",
     icon: FlaskConical,
   },
   {
@@ -32,7 +32,7 @@ const pages = [
 const foots = [
   {
     name: "Github",
-    url: "www.github.com/ch40xx",
+    url: "https://github.com/ch40xx",
     icon: Github,
   },
   {

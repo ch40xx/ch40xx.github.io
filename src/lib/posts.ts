@@ -26,20 +26,16 @@ export function getAllPosts() {
 }
 
 function getFilePath(slug: string) {
-  const mdxPath = path.join(postsDirectory, `${slug}.mdx`)
-  const mdPath = path.join(postsDirectory, `${slug}.md`)
-
-  if (fs.existsSync(mdxPath)) {
-    return mdxPath
-  } else if (fs.existsSync(mdPath)) {
-    return mdPath
-  } else {
-    throw new Error(`Post not found for slug: ${slug}`)
-  }
+  // Match against the real file list, so a URL can never reach other files.
+  const files = getPostSlugs();
+  const file = [`${slug}.mdx`, `${slug}.md`].find((name) => files.includes(name));
+  return file ? path.join(postsDirectory, file) : null;
 }
 
 export function getPostBySlug(slug: string) {
   const filePath = getFilePath(slug);
+  if (!filePath) return null;
+
   const fileContent = fs.readFileSync(filePath, 'utf-8');
   const { content, data } = matter(fileContent);
 
