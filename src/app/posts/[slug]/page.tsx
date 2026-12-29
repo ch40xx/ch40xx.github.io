@@ -9,6 +9,11 @@ import { evaluate } from "@mdx-js/mdx";
 import * as runtime from "react/jsx-runtime";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import rehypeSlug from "rehype-slug";
+import { collectHeadings, type Heading } from "@/lib/headings";
+
+// Shorter posts do not need a table of contents.
+const MIN_HEADINGS = 4;
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -33,10 +38,11 @@ export default async function PostPage({ params }: Props) {
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
+  const headings: Heading[] = [];
   const { default: Content } = await evaluate(post.content, {
     ...runtime,
     remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex],
+    rehypePlugins: [rehypeSlug, collectHeadings(headings), rehypeKatex],
   });
 
   const { title, date, quote } = post.meta;
@@ -44,10 +50,24 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <InnerPage title={String(title).trim()} lead={longDate(String(date))}>
-      <article className={s.article}>
-        {quote && <blockquote>{quote}</blockquote>}
-        {written ? <Content /> : <p>Not written yet.</p>}
-      </article>
+      <div className={s.post}>
+        {headings.length >= MIN_HEADINGS && (
+          <nav className={s.contents} aria-labelledby="contents">
+            <h2 id="contents">On this page</h2>
+            <ul>
+              {headings.map((heading) => (
+                <li key={heading.id} data-level={heading.level}>
+                  <a href={`#${heading.id}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <article className={s.article}>
+          {quote && <blockquote>{quote}</blockquote>}
+          {written ? <Content /> : <p>Not written yet.</p>}
+        </article>
+      </div>
       <p className={s.back}>
         <Link href="/posts">All posts</Link>
       </p>

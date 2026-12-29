@@ -1,4 +1,4 @@
-# Personal Blog
+# Personal Site and Blog
 
 ### Next.js, MDX
 
@@ -9,13 +9,12 @@ This is a minimal, fast, and secure personal blog built from scratch using **Nex
 ## Features
 
 - Built with **Next.js App Router**
-- Styled with **Tailwind CSS** and **@tailwindcss/typography**
+- Styled with **Tailwind CSS** and **CSS Modules**
 - Blog content written in **Markdown/MDX**
 - Supports **custom React components** in blog posts
-- **Dark mode** enabled by default
-- Security-first setup with content sanitization
+- **Light and dark mode**, following the system setting
 - Optimized performance with static rendering
-- Table of contents support (planned)
+- Table of contents on longer posts
 - MVP architecture with future CMS or dynamic post creation planned
 
 ---
@@ -23,10 +22,8 @@ This is a minimal, fast, and secure personal blog built from scratch using **Nex
 ## Stack
 
 - **Framework:** Next.js (App Router)
-- **Styling:** Tailwind CSS + Typography plugin
+- **Styling:** Tailwind CSS + CSS Modules
 - **Markdown:** @mdx-js/mdx + gray-matter
-- **Icons:** [Lucide](https://lucide.dev/) (planned)
-- **Animation:** Tailwind-compatible animate.css plugin
 - **Hosting:** Vercel / any static host (not committed)
 
 ---
@@ -38,10 +35,13 @@ src/
 ├── app/
 │ ├── layout.tsx # App shell
 │ ├── page.tsx # Home page
+│ ├── not-found.tsx # Page not found
+│ ├── about/
+│ ├── projects/
+│ ├── posts/ # All posts
 │ └── posts/[slug]/ # Dynamic blog post route
-├── components/ # Reusable components
-├── lib/ # MDX parser, post fetcher, utils
-├── styles/ # Global styles
+├── components/site/ # Page shell, guitar tab, project data, styles
+├── lib/ # Post loader, table of contents
 public/ # Static assets
 content/posts/ # Markdown or MDX blog posts
 </pre>
@@ -88,7 +88,6 @@ Add .mdx files in content/posts/ like this:
 
 ## 🧠 Future Plans
 
-- [ ] Auto-generated **Table of Contents** from Markdown headings (`#`, `##`, etc.)
 - [ ] Display **author info**, **tags**, and **estimated read time**
 - [ ] Optional **CMS integration** for post creation (e.g., Sanity, Contentlayer)
 - [ ] Add **pagination** or **infinite scroll** for long post lists
