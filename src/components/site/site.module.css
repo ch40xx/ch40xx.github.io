@@ -57,7 +57,7 @@
 .top {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   padding-block: 1.25rem;
 }
 .top nav {
@@ -71,9 +71,24 @@
 .page .top a:hover {
   text-decoration-color: var(--shell);
 }
-.home {
-  font-size: 1.375rem;
-  font-weight: 700;
+/* The logo's grid is 7 steps high: 35px gives every dot 5 whole pixels. */
+.logo {
+  --logo: 35px;
+  display: flex;
+  gap: calc(var(--logo) * 0.3429);
+}
+.logo svg {
+  height: var(--logo);
+}
+@media (max-width: 26rem) {
+  .logo {
+    --logo: 28px;
+  }
+}
+@media (max-width: 21.5rem) {
+  .logoName {
+    display: none;
+  }
 }
 
 .intro {
