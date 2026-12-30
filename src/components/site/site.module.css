@@ -637,10 +637,6 @@
   height: var(--gauge);
   background: var(--wire);
 }
-.neck > div:hover::after {
-  background: var(--shell);
-  animation: ring 700ms linear;
-}
 .neck dt {
   font-size: clamp(1.625rem, 3vw, 2.25rem);
   font-weight: 600;
@@ -678,10 +674,5 @@
   }
   .rest2 {
     gap: 1.5rem;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .neck > div:hover::after {
-    animation: none;
   }
 }
