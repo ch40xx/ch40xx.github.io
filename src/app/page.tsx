@@ -4,6 +4,7 @@ import Projects from "@/components/site/Projects";
 import { Footer, Header } from "@/components/site/Shell";
 import Tab from "@/components/site/Tab";
 import s from "@/components/site/site.module.css";
+import Title from "@/components/site/Title";
 
 export default function HomePage() {
   const recent = getPosts()
@@ -34,7 +35,7 @@ export default function HomePage() {
             <ul>
               {recent.map((post) => (
                 <li key={post.slug}>
-                  <Link href={`/posts/${post.slug}`}>{post.title}</Link>
+                  <Link href={`/posts/${post.slug}`}><Title>{post.title}</Title></Link>
                   <time dateTime={post.date}>{longDate(post.date)}</time>
                 </li>
               ))}

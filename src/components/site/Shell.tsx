@@ -1,5 +1,6 @@
 import Link from "next/link";
 import s from "./site.module.css";
+import Title from "./Title";
 
 export function Header() {
   return (
@@ -41,7 +42,9 @@ export function InnerPage({
       <Header />
       <main>
         <div className={`${s.intro} ${s.inner}`}>
-          <h1>{title}</h1>
+          <h1>
+            <Title>{title}</Title>
+          </h1>
           {lead && <p>{lead}</p>}
         </div>
         <div className={s.guard}>
