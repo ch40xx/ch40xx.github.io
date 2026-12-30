@@ -1,8 +1,40 @@
 ---
 title: "BACKD00RS"
-date: "2027-02-01"
+date: "2026-12-30"
 slug: "back-doors"
 desc: "Wouldn't I love myself a backdoor to NASA?"
 quote: "CyberSecurity In Brief"
 ---
 
+
+A backdoor is a way into a system that skips the normal way in, put there on purpose, and usually without telling the people who own the system.
+
+The "on purpose" matters. A bug that lets someone in is a vulnerability, an accident. A backdoor is somebody's plan. From the outside the two can look the same, which is very convenient for whoever planned it.
+
+They come in a few shapes: a hidden account or master password, something an attacker leaves behind so they can come back later, or code slipped into software before it even reaches you.
+
+## The famous ones
+
+**The compiler that lied.** In 1984 Ken Thompson, one of the people who made Unix, used his Turing Award lecture to describe a compiler that adds a backdoor to the login program, and also adds itself to any new copy of the compiler. The source code of both looks perfectly clean. His point was that at some level you are always trusting whoever built your tools. The lecture is called *Reflections on Trusting Trust*, it's three pages long and it will ruin your day.
+
+**Juniper, 2015.** The company announced that it had found unauthorized code in ScreenOS, the software on its NetScreen firewalls. One part gave remote admin access. Once the news was out, researchers needed only days to find the password. So much for a secret door.
+
+**SolarWinds, 2020.** Attackers got into the build process, so the malicious code went out inside normal updates of the Orion monitoring software. SolarWinds said fewer than 18,000 customers may have installed an affected version, and that far fewer were actually exploited. Everyone who installed it did what we are all told to do: keep your software updated.
+
+**XZ Utils, 2024.** A backdoor was hidden in versions 5.6.0 and 5.6.1 of a compression library that sits in most Linux systems. It went after SSH logins. It was caught before it reached most stable distributions, because an engineer named Andres Freund noticed that his logins were using too much CPU and taking about half a second longer than they should. Half a second. Be annoying about small things.
+
+## So what do you do
+
+No single trick covers all of this, so people stack several:
+
+- **Trust less.** Give every program and account only the access it needs, so one bad part can't open everything.
+- **Know what you run.** Keep a list of your software and its dependencies. You can't check for a bad version of something you forgot you had.
+- **Check where it came from.** Signed releases and reproducible builds let others confirm that the program matches its source. A signature alone wouldn't have helped with SolarWinds, since the bad update was signed too.
+- **Review changes with more than one pair of eyes**, build scripts and test files included. That is where the XZ one was hiding.
+- **Watch what goes out.** A backdoor usually has to talk to someone. Strange outgoing traffic and logins at odd hours are worth a look.
+- **After a break-in, rebuild.** Cleaning up the one bad file you found says nothing about the one you didn't. Reinstall from something you trust and change the passwords and keys.
+- **Support the maintainers.** A lot of the world runs on code looked after by one tired person.
+
+## About NASA
+
+NASA publishes a vulnerability disclosure policy that says what you may test and how to report what you find. So there is a front door. It has rules and a form, and only the systems it lists are open for testing, so read it before touching anything.

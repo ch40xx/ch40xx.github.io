@@ -5,3 +5,38 @@ slug: "icp-eth"
 desc: "How can i be eternal ? Simple, just save immutable copies of yourself over all universes."
 quote: "The Internet Computer, Ethereum & Dapps."
 ---
+
+So, eternal life by blockchain. The plan is to put yourself in a smart contract, let thousands of computers keep a copy, and never die. Let's see how it holds up on two very different chains.
+
+## Ethereum: one slow computer that everybody shares
+
+Ethereum is a ledger that also runs programs. The programs are called smart contracts, and every node that checks the chain runs the same steps and must get the same answer.
+
+New blocks come from validators, who lock up ETH as a deposit. Time is cut into 12 second slots, and 32 slots make an epoch. When validators holding two thirds of the staked ETH agree on the checkpoints, a block becomes final. Changing it after that would mean an attacker burning a huge pile of their own money.
+
+Since everyone does your work, you pay for each step. That's **gas**. Storing data on chain is one of the most expensive things you can do, so most apps keep only the important bits there and put the rest, pictures and web pages included, somewhere else.
+
+And yes, a contract's code can't be edited once it's deployed. Bugs included. That's why many projects put a small proxy contract in front, which can be pointed at a new version. Very practical, but then somebody holds the key to the thing that "nobody can change". Always worth asking who.
+
+## Internet Computer: rent a small server that nobody owns
+
+ICP goes the other way. Its programs are called **canisters**. Each one is WebAssembly code together with its own memory, and it runs on a subnet, which is a group of nodes that keep copies of it and agree on every change. Not the whole network, just that group. That makes it faster and cheaper, and it also means you trust fewer machines.
+
+Two things feel strange coming from Ethereum:
+
+- **The app pays, not the user.** Developers load canisters with **cycles**, and those burn as the canister computes and stores things. Visitors don't need a wallet full of tokens just to click a button.
+- **It can serve a website.** A canister can hold gigabytes and answer a browser over HTTP, so the front end can live on the chain too.
+
+There are two kinds of calls. An *update* goes through agreement between the nodes and takes a second or two. A *query* is answered by one node, so it's quick, but you are taking one machine's word for it.
+
+A canister has controllers, who can replace its code whenever they like. Remove all of them and it becomes immutable. So here you start out changeable and choose to freeze, while an Ethereum contract starts out frozen and you have to plan ahead for change.
+
+## Dapps
+
+A dapp is just an app whose important part runs on something like this instead of on one company's server. Is it worth it? If one database run by one trusted person would do the job, use the database. A chain earns its trouble when people who don't trust each other need to share the same record.
+
+## So, am I eternal?
+
+On Ethereum my code stays put for as long as people keep running nodes. It can't be edited, so every typo is eternal too. On ICP I live until the cycles run out, and then I'm removed. Immortality, but with rent.
+
+Also, everything on a public chain like Ethereum can be read by everyone, forever. Think about which version of yourself you save.

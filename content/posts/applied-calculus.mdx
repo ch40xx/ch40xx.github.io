@@ -6,3 +6,56 @@ desc: "A book by Dennis D.Berkey"
 quote: "The Beauty of Calculus"
 ---
 
+
+The title comes from Berkey's book, but this is not a review or a summary of it. These are just the ideas the whole subject stands on, with numbers small enough to check by hand.
+
+Calculus asks two questions:
+
+1. How fast is this changing right now?
+2. If I add up all the little changes, what do I get?
+
+The first is the derivative. The second is the integral. The beautiful part is that they undo each other.
+
+## How fast, right now
+
+Speed over an hour is easy: distance divided by time. Speed at one exact instant sounds impossible, because in zero time you go zero distance. The trick is to never use zero. Take a tiny step, look at the ratio, shrink the step, and see where the ratio is heading.
+
+$$
+f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
+$$
+
+For $f(x) = x^2$ the ratio works out to $2x + h$. Let $h$ fade away and you get $2x$. That's it, that's a derivative.
+
+## Why it's "applied"
+
+Say making $x$ things costs $C(x) = 0.01x^2 + 5x + 200$.
+
+The derivative is $C'(x) = 0.02x + 5$, so at 100 things it says 7. Making the 101st actually costs 7.01. The derivative is a very good guess at the price of one more, and economists call it marginal cost.
+
+Now sell them. If the price has to drop as you sell more, say $25 - 0.04x$ each, the profit is
+
+$$
+P(x) = 20x - 0.05x^2 - 200
+$$
+
+At the top of a hill the ground is flat, so set the slope to zero: $20 - 0.1x = 0$, which gives $x = 200$. The profit there is 1800. Make 150 or 250 instead and it's 1675 both ways. No guessing, the slope told you where to stop.
+
+## Adding it all up
+
+If water runs into a tank at $3t^2$ litres per minute, how much is in there after 2 minutes? The rate keeps changing, so you can't just multiply. Slice the time thin, add the slices:
+
+$$
+\int_0^2 3t^2 \, dt = 2^3 - 0^3 = 8 \text{ litres}
+$$
+
+We never added any slices. We found something whose derivative is $3t^2$, which is $t^3$, and subtracted its two ends. That shortcut is the Fundamental Theorem of Calculus, and it is the reason nobody has to add a million thin rectangles by hand.
+
+## The number that is its own slope
+
+Put 1 in a bank that pays 100% a year. Paid once, you end with 2. Paid monthly, about 2.613. Paid daily, about 2.7146. Keep slicing and it doesn't run off to infinity, it settles at $e \approx 2.71828$.
+
+And $e^x$ is its own derivative. How fast it grows is exactly how much there is. Anything that grows in proportion to its own size has an $e$ hiding in it somewhere.
+
+## Where it shows up here
+
+Training a model is the profit problem upside down. There is a loss, you want the bottom of the valley instead of the top of the hill, and the slope tells you which way to step. The difference is that there can be millions of variables instead of one $x$. The [linear regression notes](/posts/LinearRegression) are this same idea wearing a lab coat.

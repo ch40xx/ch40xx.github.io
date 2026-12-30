@@ -148,8 +148,9 @@ export default function Tab({
         </ul>
       </div>
       <p className={s.key}>
-        Each number is how many things there are to read from that month. A 0 is
-        an open string: a post with a title and nothing written yet.
+        Each number is how many things there are to read from that month.
+        {pieces.some((piece) => !piece.written) &&
+          " A 0 is an open string: a post with a title and nothing written yet."}
       </p>
     </>
   );
