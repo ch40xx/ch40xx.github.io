@@ -615,3 +615,73 @@
     overflow-y: auto;
   }
 }
+
+/* About: the six strings again, thin to thick, each with its own line of text */
+.neck {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 0 var(--gutter) clamp(3rem, 7vw, 5rem);
+}
+.neck > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.25rem 2rem;
+  align-items: baseline;
+  padding-block: 1.25rem calc(1.25rem + var(--gauge));
+}
+.neck > div::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--gauge);
+  background: var(--wire);
+}
+.neck > div:hover::after {
+  background: var(--shell);
+  animation: ring 700ms linear;
+}
+.neck dt {
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.neck dd,
+.rest2 dd,
+.hello p {
+  max-width: 58ch;
+  font-family: var(--reading), Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.rest2 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.25rem 2.5rem;
+  margin-top: 2.25rem;
+}
+.rest2 dt {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.hello {
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+}
+.hello p {
+  margin-top: 1rem;
+}
+@media (max-width: 52rem) {
+  .neck > div,
+  .rest2 {
+    grid-template-columns: 1fr;
+  }
+  .rest2 {
+    gap: 1.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neck > div:hover::after {
+    animation: none;
+  }
+}
