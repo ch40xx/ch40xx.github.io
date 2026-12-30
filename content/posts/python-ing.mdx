@@ -6,3 +6,139 @@ desc: "Nothing, jus notes for pythoning me everything."
 quote: "hissssss...."
 ---
 
+
+Notes for pythoning me everything. Small things that make Python nicer, then a few that bite. Everything here has been run, and the comments show what came out.
+
+## Python me hits
+
+**Loop with a counter, without counting.** And walk two lists side by side.
+
+```python
+strings = ["E", "A", "D"]
+for i, name in enumerate(strings, start=1):
+    print(i, name)
+    # 1 E, then 2 A, then 3 D
+
+notes = ["A", "C", "D"]
+frets = [5, 8, 5]
+print(dict(zip(notes, frets)))
+# {'A': 5, 'C': 8, 'D': 5}
+```
+
+**Build a list in one line.** Read it as "give me this, for each of these, if that".
+
+```python
+print([n * n for n in range(10) if n % 2 == 0])
+# [0, 4, 16, 36, 64]
+```
+
+If it needs a second look to understand, write the normal loop. Nobody hands out medals.
+
+**Unpack things.** The star takes whatever is left.
+
+```python
+first, *middle, last = [1, 2, 3, 4, 5]
+print(first, middle, last)
+# 1 [2, 3, 4] 5
+
+a, b = 1, 2
+a, b = b, a
+print(a, b)
+# 2 1
+```
+
+**Let someone else count.**
+
+```python
+from collections import Counter
+
+print(Counter("hissssss").most_common(2))
+# [('s', 6), ('h', 1)]
+```
+
+**f-strings do more than you'd think.** The `=` one is lovely for lazy debugging.
+
+```python
+x = 1234.5678
+print(f"{x:,.2f}")
+# 1,234.57
+print(f"{x=}")
+# x=1234.5678
+```
+
+**Generators don't do the work until you ask.** Swap the square brackets for round ones and Python makes one item at a time instead of storing the whole list.
+
+```python
+import sys
+
+big = [n for n in range(1_000_000)]
+lazy = (n for n in range(1_000_000))
+
+print(sys.getsizeof(big) > 1_000_000)
+# True
+print(sys.getsizeof(lazy) < 1_000)
+# True
+```
+
+## Python me that
+
+**The default list that remembers.** A default value is made once, when the function is defined, and then shared by every call.
+
+```python
+def add(item, box=[]):
+    box.append(item)
+    return box
+
+print(add(1))
+# [1]
+print(add(2))
+# [1, 2]
+```
+
+Use `box=None` and make the list inside the function.
+
+**`=` doesn't copy.** It puts a second name on the same thing.
+
+```python
+a = [1, 2]
+b = a
+b.append(3)
+print(a)
+# [1, 2, 3]
+
+c = a.copy()
+c.append(4)
+print(a)
+# [1, 2, 3]
+print(a == c[:3], a is c)
+# True False
+```
+
+`==` asks if they are equal, `is` asks if they are the same object. Keep `is` for things like `x is None`.
+
+**Floats are close enough, not exact.**
+
+```python
+import math
+
+print(0.1 + 0.2)
+# 0.30000000000000004
+print(0.1 + 0.2 == 0.3)
+# False
+print(math.isclose(0.1 + 0.2, 0.3))
+# True
+```
+
+**Functions made in a loop look the value up late.** All three see the last `n`.
+
+```python
+fs = [lambda: n for n in range(3)]
+print([f() for f in fs])
+# [2, 2, 2]
+
+fs = [lambda n=n: n for n in range(3)]
+print([f() for f in fs])
+# [0, 1, 2]
+```
+
+The fix uses the same "defaults are made once" rule that bit us with the list. Same snake, now it's working for you.
