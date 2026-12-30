@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Piece, StringName } from "./data";
 import s from "./site.module.css";
+import Title from "./Title";
 
 type Note = { id: string; string: StringName; month: string; pieces: Piece[] };
 type Bar = { years: number[]; weight: number };
@@ -52,7 +53,7 @@ const readable = (note: Note) => note.pieces.filter((p) => p.written).length;
 function PieceLink({ piece }: { piece: Piece }) {
   return (
     <>
-      <Link href={piece.href}>{piece.title}</Link>
+      <Link href={piece.href}><Title>{piece.title}</Title></Link>
       <span className={s.kind}>
         {piece.kind === "project"
           ? "Project on GitHub"

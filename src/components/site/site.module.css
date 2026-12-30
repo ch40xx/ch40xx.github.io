@@ -691,3 +691,11 @@
     gap: 1.5rem;
   }
 }
+
+/* Long titles break instead of widening the page. "anywhere", not
+   "break-word", because these sit in grids and fit-content boxes. */
+.intro,
+.picked,
+.guard {
+  overflow-wrap: anywhere;
+}
