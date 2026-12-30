@@ -16,8 +16,10 @@ export default function ListofThings() {
             <li>Puzzles</li>
             <li>Books</li>
             <li>Learning</li>
-            <li className=" cursor-pointer" onClick={() => setExpanded(true)}>
-              ...
+            <li>
+              <button type="button" className="cursor-pointer" aria-expanded={false} aria-label="Show the full list" onClick={() => setExpanded(true)}>
+                ...
+              </button>
             </li>
           </>
         ) : (
@@ -78,8 +80,10 @@ export default function ListofThings() {
             <li>Graffiti</li>
             <li>Walks</li>
             <li>Dreams</li>
-            <li className=" cursor-pointer" onClick={() => setExpanded(false)}>
-              Shut up man
+            <li>
+              <button type="button" className="cursor-pointer" aria-expanded={true} onClick={() => setExpanded(false)}>
+                Shut up man
+              </button>
             </li>
           </ul>
         )}

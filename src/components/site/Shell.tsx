@@ -1,0 +1,54 @@
+import Link from "next/link";
+import s from "./site.module.css";
+
+export function Header() {
+  return (
+    <header className={s.top}>
+      <Link href="/" className={s.home}>
+        ch40x
+      </Link>
+      <nav aria-label="Main">
+        <Link href="/projects">Projects</Link>
+        <Link href="/posts">Blog</Link>
+        <Link href="/about">About</Link>
+      </nav>
+    </header>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className={s.foot}>
+      <a href="mailto:contact.chaos@proton.me">Email</a>
+      <a href="https://github.com/ch40xx">GitHub</a>
+      <a href="https://leetcode.com/u/ch40x/">LeetCode</a>
+    </footer>
+  );
+}
+
+// Every page except the homepage: a title on the body colour, then the pickguard.
+export function InnerPage({
+  title,
+  lead,
+  children,
+}: {
+  title: string;
+  lead?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={s.page}>
+      <Header />
+      <main>
+        <div className={`${s.intro} ${s.inner}`}>
+          <h1>{title}</h1>
+          {lead && <p>{lead}</p>}
+        </div>
+        <div className={s.guard}>
+          {children}
+          <Footer />
+        </div>
+      </main>
+    </div>
+  );
+}

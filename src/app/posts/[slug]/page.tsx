@@ -1,8 +1,19 @@
 import { getPostBySlug, getPostSlugs } from "@/lib/posts";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { longDate } from "@/components/site/data";
+import { InnerPage } from "@/components/site/Shell";
+import s from "@/components/site/site.module.css";
+import { evaluate } from "@mdx-js/mdx";
+import * as runtime from "react/jsx-runtime";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import rehypeSlug from "rehype-slug";
+import { collectHeadings, type Heading } from "@/lib/headings";
+
+// Shorter posts do not need a table of contents.
+const MIN_HEADINGS = 4;
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -15,53 +26,51 @@ export async function generateStaticParams() {
   return slugs;
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const post = getPostBySlug((await params).slug);
+  return post
+    ? { title: `${String(post.meta.title).trim()} | ch40x`, description: post.meta.desc }
+    : {};
+}
+
 export default async function PostPage({ params }: Props) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = getPostBySlug(slug);
   if (!post) notFound();
 
+  const headings: Heading[] = [];
+  const { default: Content } = await evaluate(post.content, {
+    ...runtime,
+    remarkPlugins: [remarkMath],
+    rehypePlugins: [rehypeSlug, collectHeadings(headings), rehypeKatex],
+  });
+
+  const { title, date, quote } = post.meta;
+  const written = Boolean(post.content.trim());
+
   return (
-    <main className="min-h-screen bg-zinc-100 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 py-2 px-2">
-      <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-3">
-        {/* Left column: 20% */}
-        <div className="hidden lg:block lg:col-span-1">
-          <aside className="text-sm text-zinc-500">
-            {/* Left content placeholder */}
-            <p className="text-gray-500"></p>
-          </aside>
-        </div>
-
-        {/* Center column: 60% */}
-        <div className="col-span-1 md:col-span-3 lg:col-span-3 border min-h-screen border-gray-300 rounded-lg p-6 bg-white dark:bg-zinc-900 shadow-sm prose dark:prose-invert max-w-none">
-          <article>
-            <h1 className="text-3xl font-bold mb-4">{post.meta.title}</h1>
-            <p className="text-sm text-gray-500 mb-6">{post.meta.date}</p>
-            <blockquote className="border-l-4 border-gray-300 pl-4 italic mb-6">
-              {post.meta.quote}
-            </blockquote>
-            <MDXRemote 
-              source={post.content}
-              options={{
-                mdxOptions: {
-                  remarkPlugins: [remarkMath],
-                  rehypePlugins: [rehypeKatex],
-                }
-              }}
-            />
-          </article>
-        </div>
-        {/* Right column: 20% className="col-span-1 bg-gray-50 dark:bg-zinc-900 p-4 rounded-bl-2xl rounded-tl-2xl "*/}
-        <div className="hidden md:block col-span-1">
-          <aside className="bg-gray-50 dark:bg-zinc-900 p-4 min-h-screen rounded-bl-2xl rounded-tl-2xl ">
-            {/* ToC placeholder             <SidebarProvider>
-              <Sidebar variant="floating" className="md:w-[225px] lg:w-[335px]" side="right">
-
-              </Sidebar>
-            </SidebarProvider>
-*/}
-          </aside>
-        </div>
+    <InnerPage title={String(title).trim()} lead={longDate(String(date))}>
+      <div className={s.post}>
+        {headings.length >= MIN_HEADINGS && (
+          <nav className={s.contents} aria-labelledby="contents">
+            <h2 id="contents">On this page</h2>
+            <ul>
+              {headings.map((heading) => (
+                <li key={heading.id} data-level={heading.level}>
+                  <a href={`#${heading.id}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <article className={s.article}>
+          {quote && <blockquote>{quote}</blockquote>}
+          {written ? <Content /> : <p>Not written yet.</p>}
+        </article>
       </div>
-    </main>
+      <p className={s.back}>
+        <Link href="/posts">All posts</Link>
+      </p>
+    </InnerPage>
   );
 }
