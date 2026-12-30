@@ -3,7 +3,7 @@ import { getAllPosts, getPostBySlug } from "@/lib/posts";
 // Thin to thick, top to bottom, like the strings in guitar tab.
 export const STRINGS = [
   "Camera",
-  "Body",
+  "Physique",
   "Guitar",
   "Motorcycles",
   "Machines",
@@ -22,7 +22,7 @@ export type Piece = {
 
 const POST_STRING: Record<string, StringName> = {
   "my-70": "Camera",
-  "cales-thenx": "Body",
+  "cales-thenx": "Physique",
   "guitar-hero": "Guitar",
   "loves-re": "Motorcycles",
   "back-doors": "Machines",

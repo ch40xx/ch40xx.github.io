@@ -17,8 +17,7 @@ export default function HomePage() {
         <div className={s.intro}>
           <h1>I build agents and run models on my own machine.</h1>
           <p>
-            Also guitars, motorcycles and a 70D camera. Mostly quiet, mostly
-            working, from Kathmandu.
+            Also guitar, motorcycles and photography. Based in Kathmandu.
           </p>
         </div>
 

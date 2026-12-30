@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const ABOUT: Record<StringName, React.ReactNode> = {
   Camera: "Photography, with a 70D.",
-  Body: "Calisthenics.",
+  Physique: "Calisthenics.",
   Guitar: "Distortion, alternate tunings, pentatonic scales.",
   Motorcycles: "Riding.",
   Machines: "Linux, C, reverse engineering, security.",
