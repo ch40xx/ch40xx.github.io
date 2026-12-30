@@ -1,11 +1,12 @@
 import Link from "next/link";
+import Logo from "./Logo";
 import s from "./site.module.css";
 
 export function Header() {
   return (
     <header className={s.top}>
-      <Link href="/" className={s.home}>
-        ch40x
+      <Link href="/" aria-label="ch40x, home">
+        <Logo />
       </Link>
       <nav aria-label="Main">
         <Link href="/projects">Projects</Link>
