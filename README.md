@@ -1,98 +1,54 @@
-# Personal Site and Blog
+# ch40x
 
-### Next.js, MDX
+Source of my personal site and blog: https://ch40xxblog.vercel.app
 
-This is a minimal, fast, and secure personal blog built from scratch using **Next.js App Router**, **Tailwind CSS**, and **MDX**. The project is structured for long-term extensibility and serves as my professional portfolio project.
+It has a homepage laid out like guitar tab, where each number is what there is to read from that month, plus a projects page, an about page and the posts.
 
----
+Built with Next.js (App Router), React, TypeScript, Tailwind CSS and CSS Modules. Posts are MDX, with KaTeX for math. Vercel deploys `main`.
 
-## Features
+## Run it
 
-- Built with **Next.js App Router**
-- Styled with **Tailwind CSS** and **CSS Modules**
-- Blog content written in **Markdown/MDX**
-- Supports **custom React components** in blog posts
-- **Light and dark mode**, following the system setting
-- Optimized performance with static rendering
-- Table of contents on longer posts
-- MVP architecture with future CMS or dynamic post creation planned
+You need Node.js 20.9 or newer and pnpm.
 
----
-
-## Stack
-
-- **Framework:** Next.js (App Router)
-- **Styling:** Tailwind CSS + CSS Modules
-- **Markdown:** @mdx-js/mdx + gray-matter
-- **Hosting:** Vercel / any static host (not committed)
-
----
-
-## Project Structure
-
-<pre>
-src/
-├── app/
-│ ├── layout.tsx # App shell
-│ ├── page.tsx # Home page
-│ ├── not-found.tsx # Page not found
-│ ├── about/
-│ ├── projects/
-│ ├── posts/ # All posts
-│ └── posts/[slug]/ # Dynamic blog post route
-├── components/site/ # Page shell, guitar tab, project data, styles
-├── lib/ # Post loader, table of contents
-public/ # Static assets
-content/posts/ # Markdown or MDX blog posts
-</pre>
-
----
-
-# INSTALLATION & USAGE
-
-1. **Clone the repo**
-   ```bash
-   git clone https://github.com/yourusername/blog-project.git
-   cd blog-project
-   ```
-2. **Install Dependencies**
-   ```bash
-   pnpm install
-   # or
-   npm install
-   ```
-3. **Run Locally**
-   ```bash
-   pnpm dev
-   # or
-   npm run dev
-   ```
-
-## ✍️ Writing Posts
-
-Add .mdx files in content/posts/ like this:
-
-```markdown
-    ---
-    title: "My First Blog Post"
-    date: "2025-05-18"
-    desc: "A brief description shown on the homepage"
-    ---
-
-    # Welcome to My Blog
-
-    This is my first post. Here's a <strong>custom component</strong>:
-
-    <MyComponent />
+```bash
+git clone https://github.com/ch40xx/ch40xx.github.io.git
+cd ch40xx.github.io
+pnpm install
+pnpm dev
 ```
 
-## 🧠 Future Plans
+It runs at http://localhost:3000. `pnpm build` makes the production build, `pnpm start` serves it and `pnpm lint` runs ESLint.
 
-- [ ] Display **author info**, **tags**, and **estimated read time**
-- [ ] Optional **CMS integration** for post creation (e.g., Sanity, Contentlayer)
-- [ ] Add **pagination** or **infinite scroll** for long post lists
-- [ ] Improve **keyboard navigation** and overall **accessibility (a11y)**
+## Add a post
 
+Create `content/posts/my-post.mdx`. The file name becomes the address: `/posts/my-post`.
+
+```mdx
+---
+title: "My post"
+date: "2026-01-31"
+desc: "One line, used as the page description."
+quote: "Optional line shown above the text."
 ---
 
-MIT License © 2025 ch40xx (https://ch40xx.github.com)
+Text goes here, with inline math like $x^2$.
+```
+
+- Keep the quotes around the date.
+- A post with nothing below the front matter is listed as "not written yet".
+- Posts are MDX, so a literal `{` or `<` in the text needs a backslash before it. Tables have to be written as HTML.
+- A post with four or more headings gets a table of contents.
+- On the homepage a new post goes on the "Models" string. To put it on another one, add its file name to `POST_STRING` in `src/components/site/data.ts`. The projects are listed in the same file.
+
+## Where things are
+
+- `content/posts/`: the posts
+- `src/app/`: the pages
+- `src/components/site/`: header, footer, logo, guitar tab, project data and styles
+- `src/lib/`: reading posts and collecting their headings
+- `design/logos/`: logo files
+- `index.html`: sends visitors from ch40xx.github.io to the site
+
+## License
+
+MIT License © 2025 ch40xx
